@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <title>Familjen Tänndalens Äventyr 2025</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      background: #f6faf7;
+      color: #20302a;
+      min-height: 100vh;
+    }
+    .hero {
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=1500&q=80') center/cover no-repeat;
+      min-height: 46vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.22);
+    }
+    .hero h1 {
+      font-size: 2.7em;
+      margin: 0.6em 0 0.15em 0;
+      letter-spacing: 1px;
+      font-weight: 900;
+    }
+    .hero p {
+      font-size: 1.22em;
+      margin-bottom: 2.8em;
+      font-weight: 400;
+    }
+    .main-content {
+      max-width: 800px;
+      margin: -70px auto 0 auto;
+      background: #fff;
+      border-radius: 13px;
+      box-shadow: 0 2px 16px rgba(80,110,100,0.11);
+      padding: 40px 24px 48px 24px;
+      position: relative;
+      z-index: 2;
+    }
+    .start-btn {
+      display: inline-block;
+      padding: 17px 36px;
+      background: linear-gradient(90deg, #53b3ae 10%, #5ed668 80%);
+      color: #fff;
+      font-size: 1.24em;
+      font-weight: 650;
+      border: none;
+      border-radius: 33px;
+      box-shadow: 0 2px 8px rgba(80,110,100,0.10);
+      transition: transform 0.14s;
+      margin-bottom: 2.5em;
+      text-decoration: none;
+      letter-spacing: 1.1px;
+      cursor: pointer;
+    }
+    .start-btn:hover {
+      transform: scale(1.045);
+      background: linear-gradient(93deg, #5ed668, #489dce);
+    }
+    h2 {
+      margin-top: 38px;
+      margin-bottom: 12px;
+    }
+    .roles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px 65px;
+      margin-bottom: 32px;
+      font-size: 1.08em;
+    }
+    .role-block {
+      background: #ecf7ef;
+      padding: 18px 21px 13px 21px;
+      border-radius: 10px;
+      min-width: 220px;
+      box-shadow: 0 1px 3px rgba(80,110,100,0.04);
+      margin-bottom: 4px;
+    }
+    .role-block b {font-size: 1.11em;}
+    .role-block span {
+      display: block;
+      margin-top: 4px;
+      margin-bottom: 0;
+    }
+    .kanin {
+      display: flex;
+      align-items: center;
+      margin-top: 9px;
+      font-size: 1em;
+    }
+    table {
+      border-collapse: collapse;
+      margin: 18px 0 24px 0;
+      width: 100%;
+      font-size: 1em;
+      background: #f9fafb;
+      border-radius: 7px;
+      box-shadow: 0 1px 6px rgba(80,110,100,0.08);
+      overflow: hidden;
+    }
+    th, td {
+      border-bottom: 1px solid #e6ede7;
+      padding: 10px 7px;
+      text-align: left;
+    }
+    th {
+      background: #e8f6ee;
+      font-weight: bold;
+      color: #205f46;
+    }
+    td {color: #25423a;}
+    tr:last-child td {border-bottom: none;}
+    .accordion {
+      margin-top: 20px;
+      margin-bottom: 16px;
+    }
+    .accordion-section {
+      background: #eef7f2;
+      margin-bottom: 7px;
+      border-radius: 7px;
+      box-shadow: 0 1px 2px rgba(80,110,100,0.04);
+      overflow: hidden;
+    }
+    .accordion-header {
+      cursor: pointer;
+      padding: 13px 16px;
+      font-size: 1.08em;
+      font-weight: 600;
+      background: #d4efe0;
+      transition: background 0.16s;
+      display: flex;
+      align-items: center;
+      border: none;
+    }
+    .accordion-header:hover { background: #c7eada; }
+    .accordion-arrow {
+      margin-right: 13px;
+      font-size: 1.2em;
+      transition: transform 0.18s;
+    }
+    .accordion-header.open .accordion-arrow { transform: rotate(90deg);}
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 16px;
+      background: #f6fbf8;
+      transition: max-height 0.22s cubic-bezier(.86,.05,.18,.99);
+      font-size: 1em;
+    }
+    .accordion-content.open {
+      max-height: 950px;
+      padding: 14px 16px 20px 16px;
+      transition: max-height 0.28s cubic-bezier(.44,1.75,.74,.99);
+    }
+    .plan-table editable {
+      cursor: pointer;
+      border: 1px dashed #abd;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    @media (max-width: 610px) {
+      .hero h1 { font-size: 2.0em;}
+      .main-content { padding: 12px 2vw 26px 2vw;}
+      .roles { flex-direction: column; gap: 17px;}
+      .role-block { min-width: unset; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>Familjen Tänndalens Äventyr 2025</h1>
+    <p>4–10 augusti 2025 &nbsp;•&nbsp; Upptäck, utforska, skapa minnen</p>
+    <a href="#start" class="start-btn">Börja här</a>
+  </div>
+
+  <div class="main-content" id="start">
+    <h2>Familjeroller</h2>
+    <div class="roles">
+      <div class="role-block">
+        <b>Pappa & Äventyrsledare</b>
+        <span>🚗 Chaufför & Logistikansvarig</span>
+        <span>🔥 Matansvarig</span>
+      </div>
+      <div class="role-block">
+        <b>Mamma & Planeringsguru</b>
+        <span>⚡ Äventyrare</span>
+        <span>🛡️ Positivt envis</span>
+      </div>
+      <div class="role-block">
+        <b>14 år – Tonårsäventyrare</b>
+        <span>⚡ Energikälla</span>
+        <span>🛡️ Säkerhetsexpert</span>
+      </div>
+      <div class="role-block kanin">
+        <span>
+          <b>Familjens Kanin</b><br>
+          🐰 Mascot & Lyckobringare<br>
+          🥕 Morotsentusiast
+        </span>
+      </div>
+    </div>
+    <h2>Veckoplanering</h2>
+    <table class="plan-table" id="planTable">
+      <tr>
+        <th>Dag</th>
+        <th>Datum</th>
+        <th>Aktivitet</th>
+        <th>Väder</th>
+        <th>Edit</th>
+      </tr>
+      <tr>
+        <td>Måndag</td><td>4/8</td>
+        <td class="editable">Ankomst, handla & tanka</td>
+        <td class="editable">Regnskurar ☔</td>
+        <td><button class="edit-btn" title="Redigera raden">🖉</button></td>
+      </tr>
+      <tr>
+        <td>Tisdag</td><td>5/8</td>
+        <td class="editable">Vilodag – Mysdag med Trixie 🐰</td>
+        <td class="editable">Kraftigt regn 7-8°C 🌧️</td>
+        <td><button class="edit-btn" title="Redigera raden">🖉</button></td>
+      </tr>
+      <tr>
+        <td>Onsdag</td><td>6/8</td>
+        <td class="editable">SUP Tännån eller backup inomhus</td>
+        <td class="editable">Växlande ⛅</td>
+        <td><button class="edit-btn" title="Redigera raden">🖉</button></td>
+      </tr>
+      <tr>
+        <td>Torsdag</td><td>7/8</td>
+        <td class="editable">PERFEKT CYKELDAG! Tänndalens lift & downhill</td>
+        <td class="editable">Soligt 13-18°C ☀️</td>
+        <td><button class="edit-btn" title="Redigera raden">🖉</button></td>
+      </tr>
+      <tr>
+        <td>Fredag</td><td>8/8</td>
+        <td class="editable">Funäsgondolen & stigcykling</td>
+        <td class="editable">Bra väder 18-22°C ⛅</td>
+        <td><button class="edit-btn" title="Redigera raden">🖉</button></td>
+      </tr>
+      <tr>
+        <td>Lördag</td><td>9/8</td>
+        <td class="editable">STORA SUP-ÄVENTYRET! Ljusnan Bruksvallarna→Funäsdalen</td>
+        <td class="editable">Fint väder ☀️</td>
+        <td><button class="edit-btn" title="Redigera raden">🖉</button></td>
+      </tr>
+      <tr>
+        <td>Söndag</td><td>10/8</td>
+        <td class="editable">Ramundberget cykelpark & hemresa</td>
+        <td class="editable">Växlande ⛅</td>
+        <td><button class="edit-btn" title="Redigera raden">🖉</button></td>
+      </tr>
+    </table>
+
+    <h2>Praktisk information</h2>
+    <div class="accordion">
+      <div class="accordion-section">
+        <button class="accordion-header">
+          <span class="accordion-arrow">▶</span>Mat & Butiker
+        </button>
+        <div class="accordion-content">
+          <strong>Hamra Livs:</strong> Dagligen 09:00–19:00<br>
+          <strong>ICA Funäsdalen:</strong> Dagligen 08:00–21:00<br>
+          <strong>Tips:</strong> Handla på måndag när det regnar!
+        </div>
+      </div>
+      <div class="accordion-section">
+        <button class="accordion-header">
+          <span class="accordion-arrow">▶</span>Laddning & Bensin
+        </button>
+        <div class="accordion-content">
+          <strong>OKQ8 Funäsdalen</strong><br>
+          Supersnabbladdning 200kW – Perfekt för elbilen!
+        </div>
+      </div>
+      <div class="accordion-section">
+        <button class="accordion-header">
+          <span class="accordion-arrow">▶</span>Liftar & Cykelparker
+        </button>
+        <div class="accordion-content">
+          <strong>Tänndalen:</strong> 10:00–16:00 (3/7–17/8)<br>
+          <strong>Funäsgondolen:</strong> Kolla öppettider<br>
+          <strong>Ramundberget:</strong> 10:00–16:00 (5/7–10/8)
+        </div>
+      </div>
+      <div class="accordion-section">
+        <button class="accordion-header">
+          <span class="accordion-arrow">▶</span>Restider
+        </button>
+        <div class="accordion-content">
+          <table>
+            <tr><th>Start</th><th>Mål</th><th>Restid (bil, ca)</th></tr>
+            <tr><td>Hammervallsvägen (boende)</td><td>Hamra Livs</td><td>3 min</td></tr>
+            <tr><td>Hammervallsvägen</td><td>ICA Funäsdalen</td><td>17 min</td></tr>
+            <tr><td>Hammervallsvägen</td><td>OKQ8 Funäsdalen</td><td>18 min</td></tr>
+            <tr><td>Hammervallsvägen</td><td>Tänndalen liftar</td><td>4 min</td></tr>
+            <tr><td>Hammervallsvägen</td><td>Funäsgondolen</td><td>15 min</td></tr>
+            <tr><td>Hammervallsvägen</td><td>Ramundberget</td><td>30 min</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h2>Extra tips</h2>
+    <ul>
+      <li>🥕 Extra morötter från mathandeln</li>
+      <li>🏠 Stugmys på varma/kalla dagar</li>
+      <li>📸 Fotomöjligheter mot fjällbakgrund</li>
+      <li>🤗 Extra kramar på regniga dagar</li>
+    </ul>
+  </div>
+  <script>
+    // Accordion funktionen
+    document.querySelectorAll('.accordion-header').forEach(function(header) {
+      header.addEventListener('click', function() {
+        this.classList.toggle('open');
+        var content = this.nextElementSibling;
+        if (content.classList.contains('open')) {
+          content.classList.remove('open');
+        } else {
+          // Stäng alla andra
+          document.querySelectorAll('.accordion-content.open').forEach(function(c) {
+            c.classList.remove('open');
+            c.previousElementSibling.classList.remove('open');
+          });
+          content.classList.add('open');
+        }
+      });
+    });
+
+    // Inline redigering för aktivitetsplanen
+    document.querySelectorAll('.edit-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var row = btn.closest('tr');
+        var tds = row.querySelectorAll('.editable');
+        if (btn.textContent === "🖉") {
+          tds.forEach(function(td) {
+            var val = td.textContent;
+            td.setAttribute('data-orig', val);
+            td.innerHTML = '<input type="text" value="'+val.replace(/"/g,'&quot;')+'" style="width:98%" />';
+          });
+          btn.textContent = '💾';
+          btn.title = 'Spara ändring';
+        } else {
+          tds.forEach(function(td) {
+            var input = td.querySelector('input');
+            td.textContent = input.value;
+          });
+          btn.textContent = '🖉';
+          btn.title = 'Redigera raden';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
